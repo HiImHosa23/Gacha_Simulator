@@ -3,6 +3,8 @@ public class GachaManager
 {
     private static GachaManager instance = new GachaManager();
     private Random random = new Random();
+    private CurrencyService currencyService = new CurrencyService();
+
 
     private GachaManager()
     {
@@ -17,6 +19,12 @@ public class GachaManager
 
     public void PerformPull(Player player)
     {
+        if(!currencyService.SpendCoins(player))
+        {
+            Console.WriteLine("Not enough coins for a pull!");
+            return;
+        }
+
         TotalPulls++;
 
         int roll = random.Next(1, 101);

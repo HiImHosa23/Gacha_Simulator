@@ -13,9 +13,9 @@ This website lets users play games or simply stay online to earn money, which th
 
 **1st Design Pattern: Singleton**
 
-The first design pattern I have implemented is Singleton. This is used in the GachaManager class. 
+The first design pattern I have implemented is Singleton. This is used in the GachaManager class.
 
-The pattern makes sure that there is only one GachaManager. This way, the whole program can use the same manager instead of making multiple instances. 
+The pattern makes sure that there is only one GachaManager. This way, the whole program can use the same manager instead of making multiple instances.
 
 The manager handles gacha pulls and keeps track of the total number of pulls.
 
@@ -26,12 +26,16 @@ The manager handles gacha pulls and keeps track of the total number of pulls.
 * Add a static instance and a GetInstance() method
 * Create a basic gacha pull method
 * Add a counter to keep track of total pulls
+* Add different character rarities: Common, Rare, Epic, Lengendary, Mythic
+* Create Player class to store player's coins and character collection
+* Create currency system to track the player's balance
+* Gacha pulls cost 100 coins
+* Prevent players from pulling with insufficient funds.
 * Test that multiple variables access the same manager instance
+* Test successful pulls and insufficient funds
 
 **Future Implementation Plans**
 
-* Create a coin/token/money system to track the user's balance.
 * Add mini-games such as coin flips or memory games.
-* Implement a gacha system that randomly generates collectible characters
-* Introduce different chracter rarity levels, like Common, Rare, Epic, Legendary, Mythic, etc.
-* Allow users to collect duplicate characters (extra: maybe trade in for more coins/tokens/money).
+* Allow players to collect duplicate characters
+* Add a way to trade duplicates for coins
