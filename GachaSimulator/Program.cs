@@ -1,9 +1,17 @@
-﻿GachaManager manager1 = GachaManager.GetInstance();
-GachaManager manager2 = GachaManager.GetInstance();
+﻿Player player = new Player("Player", 500); //just some random starter coins
 
-manager1.PerformPull();
+GachaManager manager = GachaManager.GetInstance();
 
-Console.WriteLine("Total pulls from manager 1: " + manager1.TotalPulls);
-Console.WriteLine("Total pulls from manager 2: " + manager2.TotalPulls);
+for(int i = 0; i < 5; i++)
+{
+    manager.PerformPull(player);
+}
 
-Console.WriteLine("Are these the same manager? " + (manager1 == manager2));
+Console.WriteLine("\n--- Your Collection ---");
+
+foreach(Character character in player.Collection)
+{
+    Console.WriteLine($"{character.Name} - {character.Rarity}");
+}
+
+Console.WriteLine($"\nTotal pulls: {manager.TotalPulls}");
