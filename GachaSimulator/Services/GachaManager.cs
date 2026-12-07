@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 // Handles the gacha system and uses the Singleton design pattern
 public class GachaManager
 {
@@ -22,13 +23,13 @@ public class GachaManager
     }
 
     // Tracks the total number of successful gacha pulls
-    public int TotalPulls {get; private set;}
+    public int TotalPulls { get; private set; }
 
     // Handles the process of performing a gacha pull
     public void PerformPull(Player player)
     {
         //Checks if the player can afford a pull
-        if(!currencyService.SpendCoins(player))
+        if (!currencyService.SpendCoins(player))
         {
             // Displays a message if the player cannot afford a pull
             Console.WriteLine("Not enough coins for a pull!");
@@ -45,7 +46,7 @@ public class GachaManager
         Rarity rarity;
 
         //Determinea the character's rarity
-        if(roll <= 60)
+        if (roll <= 60)
             rarity = Rarity.Common;
         else if (roll <= 85)
             rarity = Rarity.Rare;
@@ -53,7 +54,7 @@ public class GachaManager
             rarity = Rarity.Epic;
         else if (roll <= 99)
             rarity = Rarity.Legendary;
-        else 
+        else
             rarity = Rarity.Mythic;
 
         //Character names for each rarity
@@ -63,19 +64,19 @@ public class GachaManager
         switch (rarity)
         {
             case Rarity.Common:
-                names = new string[] {"Alice", "Amber", "Lily"};
+                names = new string[] { "Alice", "Amber", "Lily" };
                 break;
             case Rarity.Rare:
-                names = new string[] {"Luna", "Missy", "Alex"};
+                names = new string[] { "Luna", "Missy", "Alex" };
                 break;
             case Rarity.Epic:
-                names = new string[] {"Yuki", "Luke", "Seungil"};
+                names = new string[] { "Yuki", "Luke", "Seungil" };
                 break;
             case Rarity.Legendary:
-                names = new string[] {"Archer", "Stella", "Elias"};
+                names = new string[] { "Archer", "Stella", "Elias" };
                 break;
             case Rarity.Mythic:
-                names = new string[] {"Celeste", "Seraphina", "Vincent"};
+                names = new string[] { "Celeste", "Seraphina", "Vincent" };
                 break;
             // Provides a default group of names if no other case matches
             default:
@@ -88,10 +89,63 @@ public class GachaManager
 
         //Create the character and add it to the player's collection
         Character character = new Character(name, rarity);
-        player.Collection.Add(character);
 
-        //Displays the character the player received
-        Console.WriteLine($"You got {character.Name} - {character.Rarity}!");
-        
+        //Check if the player already owns this character
+        bool alreadyOwned = player.Collection.Any(
+            existing => existing.Name == character.Name
+        );
+
+        //Store duplicates separately
+        if (alreadyOwned)
+        {
+            player.Duplicates.Add(character);
+            Console.WriteLine($"You got a duplicate: {character.Name} - {character.Rarity}!");
+        }
+        else
+        {
+            player.Collection.Add(character);
+            Console.WriteLine($"You obtained {character.Name} - {character.Rarity}!");
+        }
+    }
+
+    // Uses a duplicate character to enhance an owned character
+    public void EnhanceCharacter(Player player, string characterName)
+    {
+        // Find the duplicate that matches the selected character
+        Character duplicate = player.Duplicates.FirstOrDefault(
+            character => character.Name == characterName
+        );
+
+        // Check if a duplicate exists
+        if (duplicate == null)
+        {
+            Console.WriteLine("No duplicate available for this character!");
+            return;
+        }
+
+        // Find the original character in the collection
+        ICharacterEffect original = player.Collection.FirstOrDefault(
+            character => character.Name == characterName
+        );
+
+        // Check if the original character exists
+        if (original == null)
+        {
+            Console.WriteLine("Character not found in your collection!");
+            return;
+        }
+
+        // Apply an attack and defense bonus
+        ICharacterEffect enhanced = new AttackBonus(original);
+        enhanced = new DefenseBonus(enhanced);
+
+        // Replace the original character with the enhanced version
+        int characterIndex = player.Collection.IndexOf(original);
+        player.Collection[characterIndex] = enhanced;
+
+        // Remove the duplicate after using it
+        player.Duplicates.Remove(duplicate);
+
+        Console.WriteLine($"{characterName} has been enhanced to Level {enhanced.EnhancementLevel}!");
     }
 }

@@ -27,6 +27,16 @@ The pattern allows the player to choose between different mini-games without cha
 
 The IEarningStrategy interface is used by the CoinFlipGame and NumberGuessingGame classes. Each game has its own rules for earning coins.
 
+**3rd Design Pattern: Decorator**
+
+The third design pattern I have implemented is Decorator. This is used to enhance characters in my project.
+
+Players will be able to use duplicate characters that they own to add bonuses to their original characters. These bonuses can increase stats like attack and defense.
+
+The CharacterDecorator class provides the base for adding enhancements. The AttackBonus and DefenseBonus classes add their own bonuses.
+
+The Decorator pattern allows adding enhancements without changing the original Character class.
+
 **Current Progress**
 
 * Create GachaManager class
@@ -42,12 +52,23 @@ The IEarningStrategy interface is used by the CoinFlipGame and NumberGuessingGam
 * Create IEarningStrategy interface
 * Implement CoinFlipGame and NumberGuessingGame
 * Allow players to choose between different mini-games
+* Implement ICharacterEffect interface
+* Create the CharacterDecorator, Attack Bonus, and DefenseBonus classes.
+* Allow players to collect duplicate characters.
+* Allow players to use duplicates to enhance existing characters.
 * Test that multiple variables access the same manager instance
 * Test successful pulls and insufficient funds
 * Test that both mini-games work using the Strategy Pattern
+* Test that character enhancements work using the Decorator Pattern.
 
 **Future Implementation Plans**
 
-* Allow players to collect duplicate characters
 * Add a way to trade duplicates for coins
-* Implement the Decorator design pattern
+* Add more mini-games
+* Add more character enhancements
+* Make collection permanent
+* Have a way to let player know they have collected all characters
+* Add more characters maybe even weapons
+* Fighting game to use characters
+* Idle money earning??
+* Make this have a proper GUI and not console

@@ -10,12 +10,16 @@ public class Player
     public int Coins {get; set;}
 
     //Stores the characters collected by the player
-    public List<Character> Collection {get; set;}
+    public List<ICharacterEffect> Collection {get; set;}
+
+    //Stores duplicate characters that can be used for enhancements
+    public List<Character> Duplicates {get; set;}
     //Creates a player with a name and starting amount
     public Player(string name, int coins)
     {
         Name = name;
         Coins = coins;
-        Collection = new List<Character>();
+        Collection = new List<ICharacterEffect>();
+        Duplicates = new List<Character>();
     }
 }
