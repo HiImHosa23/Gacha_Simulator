@@ -1,7 +1,7 @@
 using System;
 
 //Handles the coin-flip mini-game
-public class CoinFlipGame : IEarningStrategy
+public class CoinFlipGame : IEarningStrategy //Show in demo
 {
     //Generate a random coin flip
     private Random random = new Random();

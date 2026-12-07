@@ -4,7 +4,7 @@ using System.Linq;
 public class GachaManager
 {
     //Stores the one instance of GachaManager
-    private static GachaManager instance = new GachaManager();
+    private static GachaManager instance = new GachaManager(); //Show in demo
     //Generates random numbers and selects random characters
     private Random random = new Random();
     //Handles the player's coins and pull costs
@@ -12,12 +12,12 @@ public class GachaManager
 
 
     // Private constructor prevents other classes from creating new GachaManager instances
-    private GachaManager()
+    private GachaManager() //Show in demo
     {
     }
 
     // Provides access to the one shared GachaManager instance
-    public static GachaManager GetInstance()
+    public static GachaManager GetInstance() //Show in demo
     {
         return instance;
     }
@@ -136,7 +136,7 @@ public class GachaManager
         }
 
         // Apply an attack and defense bonus
-        ICharacterEffect enhanced = new AttackBonus(original);
+        ICharacterEffect enhanced = new AttackBonus(original); //Show in demo
         enhanced = new DefenseBonus(enhanced);
 
         // Replace the original character with the enhanced version

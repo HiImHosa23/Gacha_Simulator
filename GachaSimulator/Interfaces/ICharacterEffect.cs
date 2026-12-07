@@ -1,5 +1,5 @@
 //Defines the shared rules for characters and their enhancements
-public interface ICharacterEffect
+public interface ICharacterEffect //Show in demo
 {
     //Gets the character's name
     string Name {get;}

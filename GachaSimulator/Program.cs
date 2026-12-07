@@ -71,7 +71,7 @@ public class Program
         string choice = Console.ReadLine();
 
         // Store the selected game as an earning strategy
-        IEarningStrategy earningGame;
+        IEarningStrategy earningGame; //Show in demo
 
         if (choice == "1")
         {
@@ -88,7 +88,7 @@ public class Program
         }
 
         // Start the selected mini-game
-        earningGame.Play(player);
+        earningGame.Play(player); //Show in demo
     }
 
     // Allows the player to enhance a character using a duplicate
@@ -165,7 +165,7 @@ public class Program
     }
 
 
-    // DESIGN PATTERN DEMONSTRATIONS
+    // DESIGN PATTERN DEMOS
 
     // Demonstrates the Singleton pattern
     public static void TestSingleton()
@@ -183,7 +183,9 @@ public class Program
     //Create two variables man1 and man2... they get the GachaManager using GetInstance then check if they were the same
     //instance which turns out to be true. Then we use manager1 to perform a pull and check the pull
     //count through both variables. They showed the same number which proves that they are using the
-    //same manager. In the actual program I use one shared manager that handles the gacha system.
+    //same manager. In the actual program I use one shared manager that handles the gacha system. 
+    //This all means that I don't have to create a new manager every time I need to perform a gacha
+    //pull.
 
     // Demonstrates the Strategy pattern
     public static void TestStrategy(Player player)
@@ -204,9 +206,11 @@ public class Program
     //What?
     //Create a variable that can hold different earning games using IEarningStrategy. 
     //First, assign CoinFlipGame to it and play then assign NumberGuessingGame to the same
-    //variable and play that. Both games use the same Play() method, even though they 
-    //have different rules. This shows that we can switch between two strategies while using the same
-    //method. In the actual program the player chooses which game they want to play. 
+    //variable and play that. Both games implement the same interface, even though they 
+    //have different rules of earning coins. 
+    //In the actual program the player chooses which game they want to play. If you want to add
+    //another game later you can create another class using the IEarningStrategy without having 
+    //to completely rewrite the existing mini-games
 
     // Demonstrates the Decorator pattern
     public static void TestDecorator()
@@ -229,9 +233,11 @@ public class Program
     }
 
     //What?
+    //This pattern allows me to add bonuses to a character by wrapping it with different decorators.
     //Create a character with the temporary name Stella and she has the starting attack and defense
     //stats. Then we use AttackBonus and DefenseBonus to increase both stats by 10. Then we display
     //the original and enhanced stats to see the difference. This shows that the pattern allows 
     //adding new bonuses to character without changing the original character class. In the actual
-    //program players use duplicate characters to use these enhancements.
+    //program players use duplicate characters to use these enhancements. You can add more bonuses later 
+    //like health or speed, without putting all the enchancement rules directly in the Character class
 }

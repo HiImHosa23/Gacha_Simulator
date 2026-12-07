@@ -1,7 +1,7 @@
 using System;
 
 //NumberGuessinggGame is another way to earn coins
-public class NumberGuessingGame : IEarningStrategy
+public class NumberGuessingGame : IEarningStrategy //Show in demo
 {
     //Generates the random number the player needs to guess
     private Random random = new Random();
