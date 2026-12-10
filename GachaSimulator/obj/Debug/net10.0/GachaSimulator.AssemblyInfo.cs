@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GachaSimulator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38e351cc900f2ddcb6d669942ca859ee73bdf5f2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+32cdcae67004f315ac8d0e38b22c8a1d3d077776")]
 [assembly: System.Reflection.AssemblyProductAttribute("GachaSimulator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GachaSimulator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

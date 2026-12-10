@@ -41,9 +41,11 @@ public class Program
 
         Console.WriteLine("\nThanks for playing!");
 
+
+        //Demos
         //TestSingleton();
         //TestStrategy(player);
-        TestDecorator();
+        //TestDecorator();
     }
 
     // Displays the player's character collection
